@@ -285,3 +285,21 @@ window.GYEOL_SKINFIT = {
   anuaOil:{t:["all","oily","dry","sensitive"],c:["pores"],lvl:0,src:"Ulta Beauty product page (brand answers)",url:"https://www.ulta.com/p/heartleaf-pore-control-cleansing-oil-pimprod2048919",checked:"2026-11-24"},
   skin1004Foam:{t:["all","dry","oily","combination"],c:["breakouts"],lvl:0,src:"Ulta Beauty product page",url:"https://www.ulta.com/p/madagascar-centella-ampoule-foam-pimprod2045881",checked:"2026-11-24"}
 };
+
+/* Dasom Weekly Picks: refreshed each week from public rankings. These are NOT Dasom sales figures.
+   items: [item id in GYEOL_ITEMS, short reason with the ranking and its date, source index]. */
+window.GYEOL_PICKS = {
+  week:"Nov 30, 2026",
+  items:[
+    ["mk_btp","#4 in makeup at Olive Young Korea (Nov 16)",0],
+    ["mk_jlt","#7 in makeup at Olive Young Korea (Nov 16)",0],
+    ["hera","#11 in makeup at Olive Young Korea (Nov 16)",0],
+    ["aestura","#1 in skincare at Olive Young Korea (Nov 16)",0],
+    ["illiyoon","Top 5 in skin care on Amazon US (Nov 26)",1],
+    ["torriden","#10 in skincare at Olive Young Korea (Nov 16)",0]
+  ],
+  sources:[
+    ["K-Beauty Compass: Olive Young Korea ranking snapshot, Nov 16, 2026","https://www.kbeautycompass.com/2026/11/olive-young-best-sellers-this-month.html"],
+    ["JBizNews: Amazon US skin care bestsellers, Nov 26, 2026","https://jbiznews.com/korean-brands-take-eight-of-amazons-top-10-u-s-skincare-bestseller-spots/"]
+  ]
+};

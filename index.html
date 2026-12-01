@@ -775,6 +775,8 @@ html,body{overflow-x:clip}
 .wtbother .wtblist{margin-top:4px}
 @media (prefers-color-scheme:dark){.k-product{color:#8fcf9f}}
 /* guides */
+.picksub{color:var(--muted);font-size:14px;margin-top:4px}.pickgrid{margin-top:4px}.pick{display:grid;gap:6px;align-content:start;min-width:0}.pickwhy{font-size:12px;line-height:1.35;color:var(--accent);font-weight:600;padding:0 2px}.picknote{font-size:11.5px;color:var(--muted);margin-top:12px}.picknote a{color:inherit}
+@media (min-width:860px){.pickgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .guiderow{margin-top:18px}.guiderow .label{margin-bottom:8px}
 .guidescroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,72%);gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .guidescroll::-webkit-scrollbar{display:none}
@@ -844,6 +846,7 @@ footer a{color:inherit}
         <a class="primary cta" href="#try-on">Try On Now</a>
       </div>
     </div>
+    <section class="picks" id="picks" aria-labelledby="pickh" hidden></section>
     <section class="cathome" aria-labelledby="cathomeh"><div class="sechead"><div class="kicker">Shop by category</div><h2 id="cathomeh">Discover K-Beauty</h2></div><div class="catgrid" id="catgrid"></div><div class="guiderow" id="guiderow"></div></section>
     <div class="homecards">
       <a class="hcard" href="#color"><span class="hico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="18.5" cy="4.5" r="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><b>Personal Color</b><small>Find your season with AI or a 4-question quiz</small></a>
@@ -1017,7 +1020,7 @@ footer a{color:inherit}
   <div class="note" id="copynote">Copies product names so you can paste them into a note or message.</div>
 </aside>
 
-<script src="data/products.js?v=7"></script>
+<script src="data/products.js?v=8"></script>
 <script>
 const SEASONS={
   spring:{mk:["Peach or coral blush","Clear coral or apricot lip tint","Light warm brown or peach eyeshadow"],en:"Spring Warm",ko:"봄웜",tag:"Bright & Warm",sc:"#cf6340",sw:["#f6c9a8","#f39a7c","#ffb07a"],desc:"Bright, warm, clear. Peach, coral and apricot make your skin glow.",
@@ -1886,7 +1889,7 @@ function renderSaved(){const all=favs(),f=all.filter(id=>{const i=itemOf(id);ret
 
 /* ---------- Home art: a licensed photo when HERO_IMG is set, otherwise a shade composition ---------- */
 const HERO_IMG="";
-function renderHome(){const n=state.bag.length;$("homebagn").textContent=n?`${n} item${n>1?"s":""}`:"Empty";renderCatGrid();
+function renderHome(){const n=state.bag.length;$("homebagn").textContent=n?`${n} item${n>1?"s":""}`:"Empty";renderCatGrid();renderPicks();
   if($("homeart").dataset.done)return;$("homeart").dataset.done="1";
   if(HERO_IMG){$("homeart").innerHTML=`<img src="${esc(HERO_IMG)}" alt="Korean makeup look"><span class="aibadge">AI model</span>`;return}
   const shades=["jujube","zm01","figfig","goodbrick","zm13","plumcoke"].map(id=>P[id].c);
@@ -1996,6 +1999,14 @@ function renderCat(){const cat=CBY_ROUTE().cat;const C=CATBY[cat];if(!C){locatio
   const t=$("filtertoggle");if(t)t.onclick=()=>{CST.open=!CST.open;renderCat()};
   b.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{const f=x.dataset.f,v=x.dataset.v;CST.f[f]=CST.f[f]===v?null:v;send("cat_filter",{cat,filter:f,value:CST.f[f]||"none"});renderCat()});
   ["fclear","fclear2"].forEach(id=>{const c=$(id);if(c)c.onclick=()=>{CST.f={};renderCat()}})}
+/* Weekly Picks: chosen from public rankings (see GYEOL_PICKS), never presented as Dasom sales data */
+function renderPicks(){const W=window.GYEOL_PICKS,b=$("picks");if(!W||!b||b.dataset.done)return;
+  const its=W.items.filter(([iid])=>ITEMS[iid]&&P[itemPid(iid)]);if(!its.length)return;b.dataset.done="1";b.hidden=false;
+  b.innerHTML=`<div class="sechead"><div class="kicker">Dasom Weekly Picks · ${esc(W.week)}</div><h2 id="pickh">This Week's K-Beauty Picks</h2>
+    <p class="picksub">What's trending in Korea and the US this week, hand-picked from our guides.</p></div>
+    <div class="pgrid pickgrid">${its.map(([iid,why])=>`<div class="pick" data-pick="${iid}">${pcard(iid)}<p class="pickwhy">${esc(why)}</p></div>`).join("")}</div>
+    <p class="picknote">Rankings come from public Olive Young and Amazon charts, not Dasom sales. Sources: ${W.sources.map(([t,u],i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`;
+  b.querySelectorAll("[data-pick] a.pcard").forEach(a=>a.addEventListener("click",()=>send("pick_click",{item:a.closest("[data-pick]").dataset.pick,week:W.week})))}
 function pcard(iid){const it=ITEMS[iid],pid=itemPid(iid),p=P[pid],sh=it.shades||[];
   const ing=(it.ing||[])[0];
   return `<a class="pcard" href="#p/${iid}"><div class="pcimg">${pack(pid)}${tryable(iid)?`<span class="trytag">Try On</span>`:""}</div>
