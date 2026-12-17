@@ -819,7 +819,18 @@ html,body{overflow-x:clip}
 .sres i{font-style:normal;color:var(--accent);font-weight:800}
 footer a{color:inherit}
 </style>
-<style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}/* Home: two ways in, by coloring or by skin */
+.doors{display:grid;gap:20px;margin:4px 0 34px}.doorscopy .display{font-size:clamp(36px,9.6vw,60px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:15ch}
+.doorscopy p{margin:0;font-size:16px;line-height:1.5;color:var(--muted);max-width:52ch}
+.doorgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.door{display:grid;grid-template-rows:auto auto 1fr auto;gap:4px;padding:16px;border-radius:24px;color:var(--ink);text-decoration:none;min-width:0}
+.door-c{background:linear-gradient(165deg,#f8e6e2,#efcfcd);--go:var(--accent)}.door-s{background:linear-gradient(165deg,#e8f2f5,#c9e0e8);--go:#25586b}.door-c,.door-s{color:#2a1f22}
+.door svg{width:100%;height:auto;margin-bottom:10px}.door b{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.05}.door small{font-size:14px;line-height:1.4;color:#594b4f}
+.doorgo{margin-top:12px;min-height:44px;display:grid;place-items:center;text-align:center;border-radius:999px;background:var(--go);color:#fff;font-weight:700;font-size:13.5px;line-height:1.2;padding:8px 12px;align-self:end}
+.door:focus-visible,.doortry:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.doortry{display:block;text-align:center;font-size:14.5px;color:var(--muted);padding:12px;text-decoration:none}.doortry b{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){.doors{grid-template-columns:1fr 1.1fr;align-items:center}.doortry{grid-column:2}}
+</style>
 <link rel="canonical" href="https://www.dasomcolor.com/">
 <meta property="og:url" content="https://www.dasomcolor.com/">
 </head>
@@ -837,14 +848,21 @@ footer a{color:inherit}
   </header>
 
   <section class="view" data-view="home" id="v-home" aria-label="Home">
-    <div class="homehero">
-      <div class="homeart" id="homeart"></div>
-      <div class="homecopy">
-        <div class="kicker">Korean beauty, on your face</div>
-        <h1 class="display">Define your shade.</h1>
-        <p>Try real Korean lip shades on your own photo, compare before and after, then shop the exact product.</p>
-        <a class="primary cta" href="#try-on">Try On Now</a>
+    <div class="doors">
+      <div class="doorscopy">
+        <h1 class="display">Find Korean beauty that feels like you.</h1>
+        <p>Start with your coloring or your skin. We'll show you what suits you and where to buy it.</p>
       </div>
+      <div class="doorgrid">
+        <a class="door door-c" href="#color">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke-width="17" stroke-linecap="round"><path d="M22 28c36-9 70 9 116-2" stroke="#e2705a"/><path d="M26 55c36-9 66 9 108-2" stroke="#c07f87"/><path d="M30 82c34-9 64 9 100-2" stroke="#7f2f45"/></g></svg>
+          <b>My colors</b><small>Makeup shades for your coloring</small><span class="doorgo">Find my colors</span></a>
+        <a class="door door-s" href="#skincare">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><defs><radialGradient id="dropg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#cfe6ee"/><stop offset="1" stop-color="#7fb2c4"/></radialGradient></defs><g fill="url(#dropg)"><ellipse cx="62" cy="54" rx="38" ry="34"/><ellipse cx="118" cy="34" rx="20" ry="18"/><ellipse cx="117" cy="80" rx="14" ry="12"/></g><g fill="#fff" opacity=".9"><ellipse cx="49" cy="39" rx="9" ry="6" transform="rotate(-30 49 39)"/><ellipse cx="111" cy="27" rx="5" ry="3.4" transform="rotate(-30 111 27)"/></g></svg>
+          <b>My skin</b><small>A 1-minute skin quiz</small><span class="doorgo">Take the quiz</span></a>
+      </div>
+      <a class="doortry" href="#try-on">Have a shade in mind? <b>Try it on</b></a>
+      <div id="homeart" hidden></div>
     </div>
     <section class="picks" id="picks" aria-labelledby="pickh" hidden></section>
     <section class="cathome" aria-labelledby="cathomeh"><div class="sechead"><div class="kicker">Shop by category</div><h2 id="cathomeh">Discover K-Beauty</h2></div><div class="catgrid" id="catgrid"></div><div class="guiderow" id="guiderow"></div></section>
