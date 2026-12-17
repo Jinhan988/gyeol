@@ -2020,8 +2020,8 @@ function renderCat(){const cat=CBY_ROUTE().cat;const C=CATBY[cat];if(!C){locatio
 /* Weekly Picks: chosen from public rankings (see GYEOL_PICKS), never presented as Dasom sales data */
 function renderPicks(){const W=window.GYEOL_PICKS,b=$("picks");if(!W||!b||b.dataset.done)return;
   const its=W.items.filter(([iid])=>ITEMS[iid]&&P[itemPid(iid)]);if(!its.length)return;b.dataset.done="1";b.hidden=false;
-  b.innerHTML=`<div class="sechead"><div class="kicker">Dasom Weekly Picks · ${esc(W.week)}</div><h2 id="pickh">This Week's K-Beauty Picks</h2>
-    <p class="picksub">What's trending in Korea and the US this week, hand-picked from our guides.</p></div>
+  b.innerHTML=`<div class="sechead"><div class="kicker">Dasom Picks · Updated ${esc(W.week)}</div><h2 id="pickh">Popular K-Beauty Picks</h2>
+    <p class="picksub">From public rankings in Korea and the US, hand-picked from our guides.</p></div>
     <div class="pgrid pickgrid">${its.map(([iid,why])=>`<div class="pick" data-pick="${iid}">${pcard(iid)}<p class="pickwhy">${esc(why)}</p></div>`).join("")}</div>
     <p class="picknote">Rankings come from public Olive Young and Amazon charts, not Dasom sales. Sources: ${W.sources.map(([t,u],i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`;
   b.querySelectorAll("[data-pick] a.pcard").forEach(a=>a.addEventListener("click",()=>send("pick_click",{item:a.closest("[data-pick]").dataset.pick,week:W.week})))}
