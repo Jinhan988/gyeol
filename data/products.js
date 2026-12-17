@@ -303,3 +303,9 @@ window.GYEOL_PICKS = {
     ["JBizNews: Amazon US skin care bestsellers, Nov 26, 2026","https://jbiznews.com/korean-brands-take-eight-of-amazons-top-10-u-s-skincare-bestseller-spots/"]
   ]
 };
+
+/* Shade color verification. Every studio shade color (P[id].c) is an approximation until it is
+   checked against a real swatch the app has the right to use (our own photo of the product, or
+   brand-supplied color data). Add an entry only after that check:
+   id: {checked:"YYYY-MM-DD", method:"own swatch photo, daylight 5000K", hex:"#rrggbb"} */
+window.GYEOL_SHADE_VERIFIED = {};
