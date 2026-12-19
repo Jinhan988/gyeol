@@ -280,6 +280,7 @@ details.privacy[open] summary::after{content:" ▴"}
 a.navlink{text-decoration:none;color:var(--ink)}
 .skin{margin-top:40px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:16px}
 .skinh{font-size:clamp(26px,4vw,36px);margin:4px 0 6px}
+.skpick{margin:16px 0 18px;display:grid;gap:8px}.skpick[hidden]{display:none}.skpick .label{margin-top:6px}.skpickh{margin:0;font-size:14px;color:var(--muted)}
 .skinsub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .skquiz{margin:10px 0 22px}
 .skstart,.skdone{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--accent-soft);border-radius:16px;padding:14px 16px}
@@ -859,7 +860,7 @@ footer a{color:inherit}
           <b>My colors</b><small>Makeup shades for your coloring</small><span class="doorgo">Find my colors</span></a>
         <a class="door door-s" href="#skincare">
           <svg viewBox="0 0 160 110" aria-hidden="true"><defs><radialGradient id="dropg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#cfe6ee"/><stop offset="1" stop-color="#7fb2c4"/></radialGradient></defs><g fill="url(#dropg)"><ellipse cx="62" cy="54" rx="38" ry="34"/><ellipse cx="118" cy="34" rx="20" ry="18"/><ellipse cx="117" cy="80" rx="14" ry="12"/></g><g fill="#fff" opacity=".9"><ellipse cx="49" cy="39" rx="9" ry="6" transform="rotate(-30 49 39)"/><ellipse cx="111" cy="27" rx="5" ry="3.4" transform="rotate(-30 111 27)"/></g></svg>
-          <b>My skin</b><small>A 1-minute skin quiz</small><span class="doorgo">Take the quiz</span></a>
+          <b>My skin</b><small>Pick your skin type, or take a 1-minute quiz</small><span class="doorgo">Find my skincare</span></a>
       </div>
       <a class="doortry" href="#try-on">Have a shade in mind? <b>Try it on</b></a>
       <div id="homeart" hidden></div>
@@ -991,11 +992,14 @@ footer a{color:inherit}
     <div class="label">Skincare for you</div>
     <h2 class="skinh">Your 3 skincare essentials</h2>
     <div id="skquiz" class="skquiz"></div>
-    <p class="skinsub">What bothers your skin most?</p>
-    <div class="chiprow" id="skcon" role="radiogroup" aria-label="Main skin concern"></div>
+    <div class="skpick" id="skpick">
+      <p class="skpickh"><b>Already know your skin?</b> Tap it in. Your picks update right away.</p>
+      <div class="label">Skin type</div><div class="chiprow" id="sktype" role="radiogroup" aria-label="Skin type"></div>
+      <div class="label">What bothers your skin most?</div>
+      <div class="chiprow" id="skcon" role="radiogroup" aria-label="Main skin concern"></div>
+    </div>
     <div class="essentials" id="essentials"></div>
     <details class="fullr" id="fullr"><summary>Want more? See a full morning and night routine</summary>
-      <div class="label" style="margin-top:14px">Skin type</div><div class="chiprow" id="sktype" role="radiogroup" aria-label="Skin type"></div>
       <div class="routine" id="routine"></div>
     </details>
     <p class="note" id="sknote"></p>
@@ -1732,9 +1736,9 @@ const SKQ=[
   {k:"lvl",q:"How much skincare do you already do?",o:Object.entries(SKL)},
   {k:"steps",q:"How long a routine do you want?",o:[["3","Quick, about 3 steps"],["5","Full, about 5 steps"]]}];
 const SKQS={on:false,i:0,a:{}};
-function renderSkQuiz(){const el=$("skquiz");if(!el)return;
+function renderSkQuiz(){const el=$("skquiz");if(!el)return;const pk=$("skpick");if(pk)pk.hidden=SKQS.on;
   if(!SKQS.on){el.innerHTML=skState.quiz?`<div class="skdone"><span><b>Your skin:</b> ${SKT[skType()]}${skState.sens?" · Sensitive":""} · ${skState.con.map(c=>SKC[c]).join(" + ")}</span><button class="linkbtn" type="button" id="skretake">Retake quiz</button></div>`
-      :`<div class="skstart"><span><b>Not sure what you need?</b> Answer five quick questions and we'll match products to your skin.</span><button class="primary sm" type="button" id="skgo">Take the 1-minute skin quiz</button></div>`;
+      :`<div class="skstart"><span><b>Not sure of your skin type?</b> Answer five quick questions and we'll work it out.</span><button class="primary sm" type="button" id="skgo">Take the 1-minute skin quiz</button></div>`;
     const go=$("skgo")||$("skretake");if(go)go.onclick=()=>{SKQS.on=true;SKQS.i=0;SKQS.a={con:[]};send("skin_quiz_start",{});renderSkQuiz();const h=$("skqh");if(h)h.focus()};return}
   const Q=SKQ[SKQS.i],a=SKQS.a,sel=Q.multi?(a.con||[]):[a[Q.k]];
   el.innerHTML=`<div class="skq"><div class="skqtop"><span class="note">Question ${SKQS.i+1} of ${SKQ.length}</span>${SKQS.i?`<button class="linkbtn" type="button" id="skqback">‹ Back</button>`:""}</div>
