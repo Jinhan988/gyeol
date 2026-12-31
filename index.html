@@ -1012,7 +1012,7 @@ footer a{color:inherit}
     <div id="savedbody"></div>
   </section>
 
-  <footer>Dasom beta · Dasom never stores your photos · Some links may be affiliate links<br><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/affiliate-disclosure">Affiliate disclosure</a> · <a href="https://www.instagram.com/dasomcolor/" target="_blank" rel="noopener">Instagram</a></footer>
+  <footer>Dasom never stores your photos · Some links may be affiliate links<br><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/affiliate-disclosure">Affiliate disclosure</a> · <a href="https://www.instagram.com/dasomcolor/" target="_blank" rel="noopener">Instagram</a></footer>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Main">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Home</span></a>
@@ -2027,7 +2027,7 @@ function renderPicks(){const W=window.GYEOL_PICKS,b=$("picks");if(!W||!b||b.data
   b.innerHTML=`<div class="sechead"><div class="kicker">Dasom Picks · Updated ${esc(W.week)}</div><h2 id="pickh">Popular K-Beauty Picks</h2>
     <p class="picksub">From public rankings in Korea and the US, hand-picked from our guides.</p></div>
     <div class="pgrid pickgrid">${its.map(([iid,why])=>`<div class="pick" data-pick="${iid}">${pcard(iid)}<p class="pickwhy">${esc(why)}</p></div>`).join("")}</div>
-    <p class="picknote">Rankings come from public Olive Young and Amazon charts, not Dasom sales. Sources: ${W.sources.map(([t,u],i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`;
+    <p class="picknote">Rankings come from public bestseller charts and awards, not Dasom sales. Sources: ${W.sources.map(([t,u],i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`;
   b.querySelectorAll("[data-pick] a.pcard").forEach(a=>a.addEventListener("click",()=>send("pick_click",{item:a.closest("[data-pick]").dataset.pick,week:W.week})))}
 function pcard(iid){const it=ITEMS[iid],pid=itemPid(iid),p=P[pid],sh=it.shades||[];
   const ing=(it.ing||[])[0];

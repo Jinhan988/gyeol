@@ -289,17 +289,18 @@ window.GYEOL_SKINFIT = {
 /* Dasom Weekly Picks: refreshed each week from public rankings. These are NOT Dasom sales figures.
    items: [item id in GYEOL_ITEMS, short reason with the ranking and its date, source index]. */
 window.GYEOL_PICKS = {
-  week:"Nov 30, 2026",
+  week:"Dec 28, 2026",
   items:[
-    ["mk_btp","#4 in makeup at Olive Young Korea (Nov 16)",0],
-    ["mk_jlt","#7 in makeup at Olive Young Korea (Nov 16)",0],
-    ["hera","#11 in makeup at Olive Young Korea (Nov 16)",0],
-    ["aestura","#1 in skincare at Olive Young Korea (Nov 16)",0],
-    ["illiyoon","Top 5 in skin care on Amazon US (Nov 26)",1],
-    ["torriden","#10 in skincare at Olive Young Korea (Nov 16)",0]
+    ["mk_jlt","#1 lip makeup, Olive Young Awards 2026 (Nov 29)",1],
+    ["hera","#1 Luxe Edit, Olive Young Awards 2026 (Nov 29)",1],
+    ["mk_dsp","#3 eyeshadow palette, Olive Young Awards 2026 (Nov 29)",1],
+    ["aestura","#1 in skincare at Olive Young Korea (Dec 14)",0],
+    ["torriden","#1 essence & serum, Olive Young Awards 2026 (Nov 29)",1],
+    ["medicubePdrn","#8 on TikTok Shop best sellers (Dec 27)",2]
   ],
   sources:[
-    ["K-Beauty Compass: Olive Young Korea ranking snapshot, Nov 16, 2026","https://www.kbeautycompass.com/2026/11/olive-young-best-sellers-this-month.html"],
-    ["JBizNews: Amazon US skin care bestsellers, Nov 26, 2026","https://jbiznews.com/korean-brands-take-eight-of-amazons-top-10-u-s-skincare-bestseller-spots/"]
+    ["Seoul Trend Lab: Olive Young Korea category No.1s, Dec 14, 2026","https://seoultrendlab.com/olive-young-best-sellers-dec-14-2026/"],
+    ["Muse Culture: Olive Young Awards 2026 winners (announced Nov 29, 2026)","https://www.museculture.io/post/olive-young-awards-2026-winners"],
+    ["Sell The Trend: TikTok Shop best sellers, Dec 27, 2026","https://www.sellthetrend.com/reports/top-selling-tiktok-shop"]
   ]
 };
