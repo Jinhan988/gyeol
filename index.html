@@ -2134,6 +2134,7 @@ const isPaid=e=>(STORES[e.store]||{}).affiliate==="approved"&&!!STORES[e.store].
 const wtbPaid=iid=>["CA","US"].some(c=>(BUY[iid][c]||[]).some(isPaid));
 function wtbUrl(e){if(!isPaid(e))return e.url;const id=STORES[e.store].affId;
   if(/^amazon_/.test(e.store))return e.url+(e.url.includes("?")?"&":"?")+"tag="+encodeURIComponent(id);
+  if(e.store==="oy_global")return e.url+(e.url.includes("?")?"&":"?")+"rwardCode="+encodeURIComponent(id);
   return e.url}
 function wtbList(iid,pid,c,first){const L=(BUY[iid][c]||[]).slice().sort((a,b)=>KIND_RANK[a.kind]-KIND_RANK[b.kind]);
   if(!L.length)return `<p class="note left">No verified ${c==="CA"?"Canadian":"US"} store link yet.</p>`;

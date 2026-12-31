@@ -170,7 +170,7 @@ window.GYEOL_ITEMS={
    A store is left out of a country list when the product could not be found there. */
 window.GYEOL_STORES={
   amazon_ca:{name:"Amazon.ca",country:"CA",affiliate:"not_applied",affId:"",program:"Amazon Associates Canada (associates.amazon.ca)"},
-  oy_global:{name:"Olive Young Global",country:"CA",affiliate:"not_applied",affId:"",program:"Olive Young Global affiliate program (global.oliveyoung.com/influencer). US and Global run separately since 2026-05-29"},
+  oy_global:{name:"Olive Young Global",country:"CA",affiliate:"approved",affId:"DASOM11",program:"Olive Young Global affiliate program (global.oliveyoung.com/influencer). US and Global run separately since 2026-05-29"},
   kiyoko:{name:"Kiyoko Beauty",country:"CA",ships:["CA","US"],affiliate:"not_applied",affId:"",program:"Listed on FlexOffers; confirm terms when applying"},
   amazon_us:{name:"Amazon.com",country:"US",affiliate:"not_applied",affId:"",program:"Amazon Associates (affiliate-program.amazon.com)"},
   oy_us:{name:"Olive Young US",country:"US",affiliate:"not_applied",affId:"",program:"Rakuten Advertising US (Olive Young US has no in-store affiliate program)"},
