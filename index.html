@@ -2130,11 +2130,10 @@ function renderSearch(fromRoute){const inp=$("sq"),h=decodeURIComponent(location
 const BUY=window.GYEOL_BUY||{},STORES=window.GYEOL_STORES||{};
 const KIND_LABEL={product:"Product page",search:"Search results",brand:"Brand page"};
 const KIND_RANK={product:0,brand:1,search:2};
-const isPaid=e=>(STORES[e.store]||{}).affiliate==="approved"&&!!STORES[e.store].affId;
+const isPaid=e=>{const st=STORES[e.store]||{};return st.affiliate==="approved"&&(st.perLink?!!e.aff:!!st.affId)};
 const wtbPaid=iid=>["CA","US"].some(c=>(BUY[iid][c]||[]).some(isPaid));
-function wtbUrl(e){if(!isPaid(e))return e.url;const id=STORES[e.store].affId;
+function wtbUrl(e){if(!isPaid(e))return e.url;if(e.aff)return e.aff;const id=STORES[e.store].affId;
   if(/^amazon_/.test(e.store))return e.url+(e.url.includes("?")?"&":"?")+"tag="+encodeURIComponent(id);
-  if(e.store==="oy_global")return e.url+(e.url.includes("?")?"&":"?")+"rwardCode="+encodeURIComponent(id);
   return e.url}
 function wtbList(iid,pid,c,first){const L=(BUY[iid][c]||[]).slice().sort((a,b)=>KIND_RANK[a.kind]-KIND_RANK[b.kind]);
   if(!L.length)return `<p class="note left">No verified ${c==="CA"?"Canadian":"US"} store link yet.</p>`;
